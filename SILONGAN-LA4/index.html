@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Eliz Flowshop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style/styles.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="#homeSection">🌸Eliz Flowshop</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="#homeSection">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#productList">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="#orderSection">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<div class="container mt-4" id="homeSection">
+  <div class="text-center p-5 bg-light rounded">
+    <h1> Hi Flowshoppers! 🌸</h1>
+    <p> A 🌸 for your love ones</p>
+  </div>
+</div>
+
+<div class="container mt-4">
+  <div class="row" id="productList"></div>
+</div>
+
+<div class="container mt-5" id="orderSection">
+  <h3>Order Form</h3>
+  <form onsubmit="showOrder(event)">
+    <input id="name" class="form-control mb-3" placeholder="Name" required>
+    <input id="email" class="form-control mb-3" placeholder="Email" required>
+    
+    <select id="product" class="form-control mb-3"></select>
+
+    <input id="quantity" type="number" class="form-control mb-3" placeholder="Quantity" required>
+    
+    <button class="btn btn-success">Submit</button>
+  </form>
+
+  <div id="summaryBox" class="mt-4" style="display: none;">
+    <h4>Order Summary:</h4>
+    <div id="result" class="border p-3"></div>
+  </div>
+</div>
+
+<footer class="bg-dark text-white text-center mt-5 p-4">
+  <div class="mb-2">
+    <a href="https://facebook.com" target="_blank" class="text-white me-3">
+      <i class="bi bi-facebook"></i> Facebook
+    </a>
+    <a href="https://instagram.com" target="_blank" class="text-white me-3">
+      <i class="bi bi-instagram"></i> Instagram
+    </a>
+    <a href="https://twitter.com" target="_blank" class="text-white">
+      <i class="bi bi-twitter"></i> Twitter
+    </a>
+  </div>
+  <p class="mb-0">© 2026 Eliz Flowshop | All rights reserved</p>
+  <p class="mb-0">Email: elflowshop@email.com | Contact: 09-123-456-7890</p>
+</footer>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<script>
+
+let products = [
+  { name: "Tulips", price: 20, img: "images/OIP (1).jpg" },
+  { name: "Lilies", price: 15, img: "images/lilly-8094912_1280-min.webp" },
+  { name: "Roses", price: 10, img: "images/OIP.jpg"}
+];
+
+function loadProducts() {
+  let productList = document.getElementById("productList");
+  let productDropdown = document.getElementById("product");
+
+  products.forEach(product => {
+    productList.innerHTML += `
+      <div class="col-12 mb-3">
+        <div class="d-flex align-items-center border rounded p-2 flex-wrap flex-md-nowrap">
+          <img src="${product.img}" class="img-fluid" style="width: 100px; height: 100px; object-fit: cover;" alt="${product.name}">
+          <div class="ms-3 d-flex justify-content-between align-items-center w-100 mt-2 mt-md-0">
+            <span class="fw-bold">${product.name}</span>
+            <span class="text-success fw-bold">$${product.price}</span>
+            <button class="btn btn-primary btn-sm ms-3" onclick="selectProduct('${product.name}')">Buy</button>
+          </div>
+        </div>
+      </div>
+    `;
+    productDropdown.innerHTML += `<option>${product.name}</option>`;
+  });
+}
+
+function showOrder(event) {
+  event.preventDefault();
+
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  let product = document.getElementById("product").value;
+  let quantity = document.getElementById("quantity").value;
+
+  document.getElementById("result").innerHTML = `
+    <p><strong>Name:</strong> ${name}</p>
+    <p><strong>Email:</strong> ${email}</p>
+    <p><strong>Product:</strong> ${product}</p>
+    <p><strong>Quantity:</strong> ${quantity}</p>
+  `;
+  document.getElementById("summaryBox").style.display = "block";
+}
+
+function selectProduct(productName) {
+  document.getElementById("product").value = productName;
+  document.getElementById("orderSection").scrollIntoView({ behavior: "smooth" });
+}
+
+loadProducts();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
